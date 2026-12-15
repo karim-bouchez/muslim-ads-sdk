@@ -122,14 +122,9 @@ export function MuslimAd({ slot, format, lang: langProp, focused = true, preload
   const [ready, setReady] = useState<Ad | null>(null);
   const [failed, setFailed] = useState<string | null>(null);
   const [available, setAvailable] = useState(() => lastWidth.get(slot) ?? 0);
-  const wasFocused = useRef(focused);
   const tv = Platform.isTV;
 
-  // A new display: coming back to the screen, or the app coming back to the foreground.
-  useEffect(() => {
-    if (focused && !wasFocused.current) setDisplay((d) => d + 1);
-    wasFocused.current = focused;
-  }, [focused]);
+  // A new display: the app coming back to the foreground. Coming back to the screen (`focused`) re-runs the request below.
   useEffect(() => {
     const sub = AppState.addEventListener("change", (s) => { if (s === "active") setDisplay((d) => d + 1); });
     return () => sub.remove();

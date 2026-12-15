@@ -106,13 +106,8 @@ export function MuslimAd({ slot, format, lang: langProp, focused = true, preload
   const [awake, setAwake] = useState<boolean | null>(null);
   const [ad, setAd] = useState<Ad | null>(null);
   const [available, setAvailable] = useState(0);
-  const wasFocused = useRef(focused);
   const place = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    if (focused && !wasFocused.current) setDisplay((d) => d + 1);
-    wasFocused.current = focused;
-  }, [focused]);
   useEffect(() => {
     const again = () => { if (document.visibilityState === "visible") setDisplay((d) => d + 1); };
     document.addEventListener("visibilitychange", again);
