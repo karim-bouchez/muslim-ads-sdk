@@ -1,0 +1,12 @@
+.DS_Store
+node_modules/
+dist/
+.build/
+.swiftpm/
+.dart_tool/
+build/
+.gradle/
+local.properties
+*.iml
+.idea/
+pubspec.lock

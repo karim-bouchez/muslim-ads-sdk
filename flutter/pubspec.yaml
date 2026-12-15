@@ -1,0 +1,35 @@
+name: muslim_ads
+description: >-
+  Official Flutter package of Muslim Ads, the ad network for Muslim apps and
+  sites: shows a halal ad in a slot, counts it and opens its link.
+version: 1.0.0
+homepage: https://muslimads.devndin.com
+repository: https://github.com/karim-bouchez/muslim-ads-sdk/tree/main/flutter
+issue_tracker: https://github.com/karim-bouchez/muslim-ads-sdk/issues
+topics:
+  - ads
+  - advertising
+  - monetization
+  - banner
+
+environment:
+  sdk: ^3.6.0
+  flutter: ">=3.27.0"
+
+platforms:
+  android:
+  ios:
+  macos:
+
+dependencies:
+  flutter:
+    sdk: flutter
+  http: ^1.2.0
+  shared_preferences: ^2.3.0
+  url_launcher: ^6.3.0
+  visibility_detector: ^0.4.0+2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0

@@ -1,0 +1,43 @@
+{
+  "name": "@muslim-ads/react-native",
+  "version": "1.0.0",
+  "description": "Muslim Ads for React Native and Expo apps (and Electron or Tauri apps made with React): one component per ad slot.",
+  "license": "MIT",
+  "author": "dev&din",
+  "homepage": "https://muslimads.devndin.com",
+  "repository": { "type": "git", "url": "git+https://github.com/karim-bouchez/muslim-ads-sdk.git", "directory": "react-native" },
+  "keywords": ["muslim", "halal", "ads", "advertising", "react-native", "expo"],
+  "type": "module",
+  "main": "lib/index.js",
+  "react-native": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "exports": {
+    ".": { "types": "./lib/index.d.ts", "default": "./lib/index.js" },
+    "./web": { "types": "./lib/web.d.ts", "default": "./lib/web.js" },
+    "./package.json": "./package.json"
+  },
+  "files": ["lib", "web", "README.md"],
+  "sideEffects": ["./lib/index.js", "./lib/web.js"],
+  "scripts": {
+    "build": "rm -rf lib && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.ts",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "peerDependencies": {
+    "@react-native-async-storage/async-storage": ">=1.17",
+    "react": ">=18",
+    "react-native": ">=0.71"
+  },
+  "peerDependenciesMeta": {
+    "@react-native-async-storage/async-storage": { "optional": true },
+    "react-native": { "optional": true }
+  },
+  "devDependencies": {
+    "@react-native-async-storage/async-storage": "^2.1.2",
+    "@types/react": "^19.1.0",
+    "react": "^19.1.0",
+    "react-native": "^0.81.0",
+    "typescript": "^5.9.3"
+  }
+}
