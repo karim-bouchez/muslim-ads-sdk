@@ -41,6 +41,7 @@ import { MuslimAd } from "@muslim-ads/react-native";
 - `focused`: for a screen that navigation keeps mounted, pass `useIsFocused()` (React Navigation, Expo Router). Coming
   back to the screen shows a new ad, and a hidden screen counts nothing.
 - `preload`: for a screen opened often and briefly, the next ad is fetched once this one is counted.
+- `onSize(height)`: the height the slot takes, 0 when it shows nothing (to move a floating button above the ad).
 - `onPress`: called on a tap on the ad or its badge, before the link opens (a haptic, an analytics event).
 - `onEmpty(reason)`: nothing to show this time. If you keep another ad network as a fallback, show it only for
   `no_ad`, `no_language` and `pending`.

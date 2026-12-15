@@ -73,6 +73,8 @@ export interface MuslimAdProps {
   onEmpty?: (reason: string) => void;
   /** A tap on the ad or its badge, before the link opens (a haptic, an analytics event). */
   onPress?: () => void;
+  /** The height the slot takes, and 0 when it shows nothing (to move a floating button above the ad). */
+  onSize?: (height: number) => void;
   style?: StyleProp<ViewStyle>;
   /** For a `loue-…` slot only: the publisher's own ad, shown while the slot sleeps, never again after. */
   children?: ReactNode;
@@ -112,7 +114,7 @@ function useSeen(ref: React.RefObject<View | null>, active: boolean, onSeen: (wi
  * One ad slot. Renders nothing while there is nothing to show (no empty frame, never waits): the screen never waits
  * for the ad. On a TV, nothing at all.
  */
-export function MuslimAd({ slot, format, lang: langProp, focused = true, preload = false, onEmpty, onPress, style, children }: MuslimAdProps) {
+export function MuslimAd({ slot, format, lang: langProp, focused = true, preload = false, onEmpty, onPress, onSize, style, children }: MuslimAdProps) {
   const lang = core.appLang(langProp);
   const [display, setDisplay] = useState(0);
   const [answer, setAnswer] = useState<Answer | undefined>(undefined);
@@ -188,8 +190,15 @@ export function MuslimAd({ slot, format, lang: langProp, focused = true, preload
     if (answer?.kind === "sleep") core.sleepShown(answer.imp, answer.receivedAt, w);
   });
 
+  const showsOwn = !tv && !!children && sleeping;
+  const showsAd = !tv && !showsOwn && !!ad;
+  const onSizeRef = useRef(onSize);
+  onSizeRef.current = onSize;
+  useEffect(() => { if (!showsOwn && !showsAd) onSizeRef.current?.(0); }, [showsOwn, showsAd]);
+  const measure = (h: number) => onSizeRef.current?.(h);
+
   if (tv) return null;
-  if (children && sleeping) return <View ref={own} collapsable={false} style={style}>{children}</View>;
+  if (showsOwn) return <View ref={own} collapsable={false} style={style} onLayout={(e) => measure(e.nativeEvent.layout.height)}>{children}</View>;
   if (!ad) return null;
 
   const zone = (z: Zone) => ({ left: z.x * width, top: z.y * height, width: z.w * width, height: z.h * height });
@@ -197,6 +206,7 @@ export function MuslimAd({ slot, format, lang: langProp, focused = true, preload
     <View style={[styles.place, style]} onLayout={(e) => {
         lastWidth.set(slot, e.nativeEvent.layout.width);
         setAvailable(e.nativeEvent.layout.width);
+        measure(e.nativeEvent.layout.height);
       }}>
       {width > 0 && (
         // Served positions are physical (already mirrored for Arabic): no flipping by a right-to-left interface.
