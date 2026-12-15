@@ -71,6 +71,8 @@ export interface MuslimAdProps {
   preload?: boolean;
   /** Nothing to show this time (`no_ad`, `no_language`, `pending`, `paused`, `network`…): a fallback network may go here. */
   onEmpty?: (reason: string) => void;
+  /** A tap on the ad or its badge, before the link opens (a haptic, an analytics event). */
+  onPress?: () => void;
   style?: StyleProp<ViewStyle>;
   /** For a `loue-…` slot only: the publisher's own ad, shown while the slot sleeps, never again after. */
   children?: ReactNode;
@@ -110,7 +112,7 @@ function useSeen(ref: React.RefObject<View | null>, active: boolean, onSeen: (wi
  * One ad slot. Renders nothing while there is nothing to show (no empty frame, never waits): the screen never waits
  * for the ad. On a TV, nothing at all.
  */
-export function MuslimAd({ slot, format, lang: langProp, focused = true, preload = false, onEmpty, style, children }: MuslimAdProps) {
+export function MuslimAd({ slot, format, lang: langProp, focused = true, preload = false, onEmpty, onPress, style, children }: MuslimAdProps) {
   const lang = core.appLang(langProp);
   const [display, setDisplay] = useState(0);
   const [answer, setAnswer] = useState<Answer | undefined>(undefined);
@@ -204,7 +206,7 @@ export function MuslimAd({ slot, format, lang: langProp, focused = true, preload
           accessibilityLanguage={ad.lang}
           style={[styles.box, { width, height, borderRadius: ad.radius, direction: "ltr" }]}
         >
-          <Pressable style={StyleSheet.absoluteFill} onPress={() => void core.openAd(ad)} accessibilityRole="link" accessibilityLabel={ad.alt}>
+          <Pressable style={StyleSheet.absoluteFill} onPress={() => { onPress?.(); void core.openAd(ad); }} accessibilityRole="link" accessibilityLabel={ad.alt}>
             <Image source={{ uri: ad.img }} style={StyleSheet.absoluteFill} resizeMode="stretch" onError={() => setFailed(ad.img)} />
           </Pressable>
           {/* The badge never takes the touch: its zone (`badge`) is above it. */}
@@ -213,7 +215,7 @@ export function MuslimAd({ slot, format, lang: langProp, focused = true, preload
           </View>
           <Pressable
             style={[styles.over, zone(ad.badge)]}
-            onPress={() => void core.openInfo(ad)}
+            onPress={() => { onPress?.(); void core.openInfo(ad); }}
             accessibilityRole="link"
             accessibilityLabel={core.badgeLabel(lang)}
           />
